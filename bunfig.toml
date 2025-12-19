@@ -1,0 +1,11 @@
+# Bun configuration for Utilpedia stdlib
+# https://bun.sh/docs/runtime/bunfig
+
+[install]
+# Use exact versions for reproducibility
+exact = true
+
+[install.lockfile]
+# Save lockfile in the standard location
+save = true
+
