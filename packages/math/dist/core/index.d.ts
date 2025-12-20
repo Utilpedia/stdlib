@@ -32,4 +32,5 @@ export { lerp, inverseLerp } from "./lerp.js";
 export { mean, median, sum, min, max } from "./stats.js";
 export { degToRad, radToDeg, normalizeAngle } from "./angles.js";
 export { dice } from "./dice.js";
+export { simpleInterest, simpleInterestSchedule, type SimpleInterestResult, type SimpleInterestSchedule, } from "./interest.js";
 //# sourceMappingURL=index.d.ts.map
