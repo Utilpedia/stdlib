@@ -1,0 +1,36 @@
+{
+  "name": "@utilpedia/color",
+  "version": "0.1.0",
+  "description": "Color format conversion library with support for HEX, RGB, HSL, LAB, OKLCH, CMYK, Pantone, and more",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/utilpedia/stdlib.git",
+    "directory": "packages/color"
+  },
+  "keywords": [
+    "color",
+    "convert",
+    "rgb",
+    "hsl",
+    "hex",
+    "lab",
+    "oklch",
+    "typescript"
+  ],
+  "license": "MIT"
+}
+
