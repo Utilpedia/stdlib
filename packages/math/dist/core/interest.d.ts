@@ -1,82 +1,60 @@
 /**
+ * Entry in the simple interest schedule showing balance at each period.
+ */
+export interface SimpleInterestScheduleEntry {
+    /** The period number (0 = initial, 1 = after first period, etc.) */
+    period: number;
+    /** The balance at the end of this period */
+    balance: number;
+    /** Cumulative interest earned up to this period */
+    interestToDate: number;
+}
+/**
  * Result of a simple interest calculation.
  */
 export interface SimpleInterestResult {
-    /** The total interest earned over the period */
+    /** The total interest earned over all periods */
     interest: number;
-    /** The final balance (principal + interest) */
+    /** The final balance (principal + total interest) */
     finalBalance: number;
+    /** Period-by-period breakdown of balance and cumulative interest */
+    schedule: SimpleInterestScheduleEntry[];
 }
 /**
- * Result of a simple interest calculation with yearly breakdown.
- */
-export interface SimpleInterestSchedule extends SimpleInterestResult {
-    /** Year-by-year breakdown of balance and cumulative interest */
-    schedule: Array<{
-        year: number;
-        balance: number;
-        interestToDate: number;
-    }>;
-}
-/**
- * Calculate simple interest.
+ * Calculate simple interest with a period-by-period schedule.
  *
  * Simple interest is calculated using the formula: I = P × r × t
- * where I is interest, P is principal, r is rate, and t is time.
+ * where I is interest, P is principal, r is rate per period, and t is number of periods.
+ *
+ * This function is **unit-agnostic** - the caller decides what a "period" means
+ * (years, months, days, etc.) and passes the appropriate rate per period.
  *
  * @param principal - The initial amount (must be > 0)
- * @param annualRate - The annual interest rate as a decimal (e.g., 0.05 for 5%)
- * @param years - The time period in years (must be >= 0)
- * @returns The interest earned and final balance
+ * @param ratePerPeriod - The interest rate per period as a decimal (e.g., 0.05 for 5%)
+ * @param periods - The number of periods (must be >= 0, integer)
+ * @returns The total interest, final balance, and period-by-period schedule
  *
  * @throws {RangeError} If principal is not positive
- * @throws {RangeError} If annualRate is negative
- * @throws {RangeError} If years is negative
+ * @throws {RangeError} If ratePerPeriod is negative
+ * @throws {RangeError} If periods is negative or not an integer
  *
  * @example
  * ```ts
  * import { simpleInterest } from "@utilpedia/math/core";
  *
- * // $1000 at 5% for 10 years
- * const result = simpleInterest(1000, 0.05, 10);
- * console.log(result.interest);      // 500
- * console.log(result.finalBalance);  // 1500
+ * // $1000 at 5% annual rate for 10 years
+ * const annual = simpleInterest(1000, 0.05, 10);
+ * console.log(annual.interest);      // 500
+ * console.log(annual.finalBalance);  // 1500
+ * console.log(annual.schedule.length); // 11 (periods 0-10)
+ *
+ * // $1000 at 5% APR for 60 months (rate per month = 0.05/12)
+ * const monthly = simpleInterest(1000, 0.05 / 12, 60);
+ * console.log(monthly.interest);     // 250
+ * console.log(monthly.finalBalance); // 1250
  * ```
  *
  * @public
  */
-export declare function simpleInterest(principal: number, annualRate: number, years: number): SimpleInterestResult;
-/**
- * Calculate simple interest with a year-by-year schedule.
- *
- * Returns the same result as {@link simpleInterest} plus a detailed
- * schedule showing the balance at the end of each year.
- *
- * @param principal - The initial amount (must be > 0)
- * @param annualRate - The annual interest rate as a decimal (e.g., 0.05 for 5%)
- * @param years - The time period in years (must be >= 1, integer)
- * @returns The interest, final balance, and yearly schedule
- *
- * @throws {RangeError} If principal is not positive
- * @throws {RangeError} If annualRate is negative
- * @throws {RangeError} If years is not a positive integer
- *
- * @example
- * ```ts
- * import { simpleInterestSchedule } from "@utilpedia/math/core";
- *
- * // $1000 at 5% for 3 years
- * const result = simpleInterestSchedule(1000, 0.05, 3);
- * console.log(result.schedule);
- * // [
- * //   { year: 0, balance: 1000, interestToDate: 0 },
- * //   { year: 1, balance: 1050, interestToDate: 50 },
- * //   { year: 2, balance: 1100, interestToDate: 100 },
- * //   { year: 3, balance: 1150, interestToDate: 150 },
- * // ]
- * ```
- *
- * @public
- */
-export declare function simpleInterestSchedule(principal: number, annualRate: number, years: number): SimpleInterestSchedule;
+export declare function simpleInterest(principal: number, ratePerPeriod: number, periods: number): SimpleInterestResult;
 //# sourceMappingURL=interest.d.ts.map
