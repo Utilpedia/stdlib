@@ -35,7 +35,6 @@ export { degToRad, radToDeg, normalizeAngle } from "./angles.js";
 export { dice } from "./dice.js";
 export {
   simpleInterest,
-  simpleInterestSchedule,
   type SimpleInterestResult,
-  type SimpleInterestSchedule,
+  type SimpleInterestScheduleEntry,
 } from "./interest.js";
